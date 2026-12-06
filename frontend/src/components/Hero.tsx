@@ -1,182 +1,202 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import type { HomeData } from '../types/portfolio';
-import { Cpu, Terminal, Layers } from 'lucide-react';
+import {
+  ArrowRight,
+  Code2,
+  Cpu,
+  Activity,
+  Grid,
+  Wrench,
+  Layers,
+} from 'lucide-react';
+import vlsiWorkspaceImg from '../assets/vlsi_workspace.jpg';
 
 interface HeroProps {
   data: HomeData;
+  resumeFile?: string;
+  resumeFilename?: string;
   onNavigate: (sectionId: string) => void;
+  onViewResume?: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ data, onNavigate }) => {
-  const tagsList = data.tags.split(',').map((t) => t.trim()).filter(Boolean);
-  const edaLines = data.eda.split('\n').map((l) => l.trim()).filter(Boolean);
+export const Hero: React.FC<HeroProps> = ({
+  data,
+  resumeFile,
+  resumeFilename,
+  onNavigate,
+  onViewResume,
+}) => {
+  const [istTime, setIstTime] = useState<string>('');
+
+  useEffect(() => {
+    const updateClock = () => {
+      try {
+        const formatted = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'Asia/Kolkata',
+          hour: 'numeric',
+          minute: '2-digit',
+          hour12: true,
+        }).format(new Date());
+        setIstTime(`${formatted} IST`);
+      } catch {
+        setIstTime('IST');
+      }
+    };
+    updateClock();
+    const timer = setInterval(updateClock, 30000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const handleResumeAction = () => {
+    if (onViewResume) {
+      onViewResume();
+      return;
+    }
+    const link = document.createElement('a');
+    link.href = resumeFile || '/resume.pdf';
+    link.download = resumeFilename || 'VIJAYARAGAVAA_V_VLSI_RTL_RESUME.PDF';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
+  const heroPills = [
+    { label: 'Verilog', icon: <Cpu className="w-3.5 h-3.5 text-[#f59e0b]" /> },
+    { label: 'SystemVerilog', icon: <Layers className="w-3.5 h-3.5 text-[#fb923c]" /> },
+    { label: 'FPGA', icon: <Activity className="w-3.5 h-3.5 text-[#fbbf24]" /> },
+    { label: 'Digital Design', icon: <Grid className="w-3.5 h-3.5 text-[#f59e0b]" /> },
+    { label: 'EDA Tools', icon: <Wrench className="w-3.5 h-3.5 text-[#fb923c]" /> },
+  ];
 
   return (
-    <section className="pt-24 md:pt-28 pb-10 md:pb-14 relative overflow-hidden" id="home">
-      {/* Background ambient lighting */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#00d9ff]/10 rounded-full blur-3xl pointer-events-none -z-10" />
-      <div className="absolute bottom-10 right-10 w-80 h-80 bg-[#062a3d]/40 rounded-full blur-3xl pointer-events-none -z-10" />
+    <section
+      className="pt-24 md:pt-28 pb-12 md:pb-16 relative overflow-hidden bg-[#121316] min-h-[660px] lg:min-h-[780px] flex items-center"
+      id="home"
+    >
+      {/* Desktop Full-Width Seamless Studio Backdrop (left 35% is clean wall, right 65% is desk) */}
+      <div className="hidden lg:block absolute inset-0 pointer-events-none select-none">
+        <img
+          src={vlsiWorkspaceImg}
+          alt="VLSI hardware engineering desk workspace with Verilog monitor, warm desk lamp, and VLSI books"
+          className="w-full h-full object-cover object-right brightness-115 contrast-[1.06] saturate-[1.08]"
+        />
+        {/* Gentle left-edge blend only behind the hero text so the lamp, books & monitor stay 100% bright */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(90deg, rgba(12,13,16,0.92) 0%, rgba(12,13,16,0.72) 24%, rgba(12,13,16,0.2) 40%, transparent 52%)',
+          }}
+        />
+        {/* Subtle bottom blend into next section */}
+        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0c0d10] to-transparent" />
+      </div>
 
-      <div className="max-w-[1560px] mx-auto px-4 sm:px-6 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          
-          {/* Left Column: Headline, Bio, and Action Buttons (5 cols) */}
-          <div className="lg:col-span-5 flex flex-col items-start">
-            {/* Status chip */}
-            <div className="inline-flex items-center gap-2.5 border border-[#10304d] bg-[#06182a] px-3.5 py-1.5 rounded text-xs font-mono text-[#00d9ff] tracking-wider mb-5 shadow-[0_0_12px_rgba(0,217,255,0.15)]">
-              <span className="w-2 h-2 rounded-full bg-[#00d9ff] animate-pulse" />
-              <span>{data.badge || 'RTL DESIGN & VERIFICATION'}</span>
+      {/* Warm ambient studio glow behind left hero copy */}
+      <div className="absolute top-20 left-[8%] w-[360px] h-[360px] bg-[#f59e0b]/8 rounded-full blur-[130px] pointer-events-none" />
+
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 w-full relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          {/* Left 45% (5-6 cols): Hero Copy & Interactive Controls */}
+          <div className="lg:col-span-6 xl:col-span-5 flex flex-col items-start">
+            {/* Live Status Pill */}
+            <div className="inline-flex flex-wrap items-center gap-2.5 border border-white/10 bg-[#16181f]/90 backdrop-blur-md px-4 py-1.5 rounded-full text-xs text-[#e5e7eb] mb-6 shadow-[0_6px_24px_rgba(0,0,0,0.45)]">
+              <span className="flex items-center gap-2 font-medium text-white">
+                <span className="w-2 h-2 rounded-full bg-[#34d399] shadow-[0_0_8px_#34d399] animate-pulse" />
+                Open to work
+              </span>
+              <span className="text-white/25">•</span>
+              <span className="text-[#cbd5e1]">VLSI Engineer</span>
+              <span className="text-white/25">•</span>
+              <span className="text-[#cbd5e1]">Based in India</span>
+              {istTime && (
+                <>
+                  <span className="hidden sm:inline text-white/25">•</span>
+                  <span className="hidden sm:inline font-mono text-[11px] text-[#fbbf24]">
+                    {istTime}
+                  </span>
+                </>
+              )}
             </div>
 
-            {/* Main Name Heading */}
-            <h1 className="text-4xl sm:text-6xl xl:text-7xl font-bold tracking-tight text-white uppercase leading-[1.05] mb-4">
-              {data.name1}
+            {/* Main Display Heading */}
+            <h1
+              className="font-extrabold tracking-tight text-white leading-[1.06] mb-4"
+              style={{ fontSize: 'clamp(2.4rem, 4.2vw, 3.85rem)' }}
+            >
+              Hi, I&apos;m
               <br />
-              <b className="text-[#00d9ff] drop-shadow-[0_0_25px_rgba(0,217,255,0.6)]">{data.name2}</b>
+              <span>Vijayaragavaa V</span>
+              <span className="text-[#f59e0b]">.</span>
             </h1>
 
             {/* Subtitle */}
-            <div className="font-mono font-semibold tracking-widest text-xs sm:text-sm text-[#00d9ff] uppercase mb-3">
-              {data.sub}
+            <p
+              className="font-medium text-[#e5e7eb] leading-snug mb-5 max-w-xl"
+              style={{ fontSize: 'clamp(1.05rem, 1.45vw, 1.3rem)' }}
+            >
+              VLSI Student <span className="text-white/30">|</span> Hardware Design Enthusiast
+              <br className="hidden sm:inline" /> &amp; Future Semiconductor Engineer.
+            </p>
+
+            {/* Left Amber Accent Bio */}
+            <div className="border-l-2 border-[#f59e0b] pl-4 sm:pl-5 py-0.5 mb-7 max-w-xl">
+              <p
+                className="text-[#cbd5e1] leading-relaxed"
+                style={{ fontSize: 'clamp(0.875rem, 0.95vw, 0.975rem)' }}
+              >
+                {data.desc ||
+                  'I design digital systems, explore VLSI technologies, and build innovative solutions with Verilog, SystemVerilog and modern EDA tools.'}
+              </p>
             </div>
 
-            {/* Role Title */}
-            <p className="text-xl sm:text-2xl font-medium text-[#e8f1fb] leading-snug mb-4">
-              {data.role}
-            </p>
+            {/* Primary CTAs */}
+            <div className="flex flex-wrap gap-3.5 items-center mb-8">
+              <button
+                onClick={() => onNavigate('projects')}
+                className="btn-gold text-[13px] px-6 py-3"
+              >
+                <span>Explore My Work</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
 
-            {/* Description */}
-            <p className="text-base text-[#8ea3bd] max-w-xl leading-relaxed mb-6 font-normal">
-              {data.desc}
-            </p>
+              <button
+                onClick={handleResumeAction}
+                className="btn-outline text-[13px] px-6 py-3"
+              >
+                <Code2 className="w-4 h-4 text-[#f59e0b]" />
+                <span>View Resume</span>
+              </button>
+            </div>
 
-            {/* Technical Tags */}
-            <div className="flex flex-wrap gap-2 mb-7">
-              {tagsList.map((tag) => (
-                <span
-                  key={tag}
-                  className="border border-[#10304d] bg-[#082033] text-[#7fdcf5] font-mono text-[11px] px-2.5 py-1 rounded tracking-wider uppercase hover:border-[#00d9ff]/50 transition-colors"
-                >
-                  {tag}
-                </span>
+            {/* Bottom Technology Tags */}
+            <div className="flex flex-wrap items-center gap-2">
+              {heroPills.map((pill, idx) => (
+                <React.Fragment key={pill.label}>
+                  <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#16181f]/90 border border-white/10 text-xs font-medium text-[#e5e7eb] hover:border-[#f59e0b]/50 hover:text-[#fbbf24] transition-colors">
+                    {pill.icon}
+                    <span>{pill.label}</span>
+                  </span>
+                  {idx < heroPills.length - 1 && (
+                    <span className="hidden sm:inline text-[#f59e0b] text-xs">•</span>
+                  )}
+                </React.Fragment>
               ))}
             </div>
-
-            {/* CTAs */}
-            <div className="flex flex-wrap gap-4 items-center">
-              <button
-                onClick={() => onNavigate('skills')}
-                className="btn-primary"
-              >
-                <Cpu className="w-4 h-4" />
-                <span>▣ Explore Cores</span>
-              </button>
-              <button
-                onClick={() => onNavigate('about')}
-                className="btn-default"
-              >
-                <span>Lab Dossier ⌄</span>
-              </button>
-            </div>
           </div>
 
-          {/* Center Column: Portrait Card (4 cols) */}
-          <div className="lg:col-span-4 flex justify-center">
-            <div className="w-full max-w-[420px] rounded-2xl border border-[#00d9ff] bg-[#06121f] overflow-hidden relative shadow-[0_0_40px_rgba(0,217,255,0.2)] group transition-all duration-300 hover:shadow-[0_0_60px_rgba(0,217,255,0.35)]">
-              {data.photo ? (
-                <div className="aspect-[3/4] overflow-hidden bg-[#07111f] relative">
-                  <img
-                    src={data.photo}
-                    alt={data.name1}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#06121f] via-transparent to-transparent opacity-80" />
-                </div>
-              ) : (
-                <div className="aspect-[3/4] flex items-center justify-center bg-[#07111f] text-[#8ea3bd] font-mono text-xs">
-                  Profile Photo
-                </div>
-              )}
-
-              {/* Status bar pinned at bottom */}
-              <div className="absolute bottom-4 left-4 right-4 border border-[#10304d] bg-[#050c16]/90 backdrop-blur-md px-4 py-2.5 rounded flex items-center justify-between font-mono text-xs font-semibold">
-                <span className="text-[#8ea3bd] flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#34d399] animate-pulse" />
-                  SYNTHESIS READY
-                </span>
-                <span className="text-[#00d9ff]">{data.cap || 'OPEN TO OFFERS'}</span>
-              </div>
+          {/* Mobile / Tablet Stacked Workspace Visual (borderless blend) */}
+          <div className="lg:hidden mt-4 relative -mx-4 sm:mx-0">
+            <div className="relative aspect-[16/10] overflow-hidden">
+              <img
+                src={vlsiWorkspaceImg}
+                alt="VLSI hardware engineering desk workspace"
+                className="w-full h-full object-cover object-right brightness-110 contrast-[1.06] saturate-[1.06]"
+              />
+              <div className="absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-[#0c0d10] to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#0c0d10] to-transparent" />
             </div>
           </div>
-
-          {/* Right Column: Technical Spec Panels (3 cols) */}
-          <div className="lg:col-span-3 flex flex-col gap-4">
-            
-            {/* Card 1: Domain Core */}
-            <div className="card-tech p-5">
-              <h4 className="font-mono font-semibold text-xs tracking-wider text-[#00d9ff] uppercase flex items-center justify-between mb-3">
-                <span className="flex items-center gap-1.5">
-                  <Layers className="w-3.5 h-3.5 text-[#00d9ff]" />
-                  ▦ Domain Core
-                </span>
-                <span className="text-[#8ea3bd] font-normal text-[10px]">IEEE 1364</span>
-              </h4>
-              <div className="space-y-2 text-xs font-mono">
-                <div className="flex justify-between border-b border-[#0d2238] pb-1.5">
-                  <span className="text-[#8ea3bd]">Target Discipline:</span>
-                  <b className="text-white">RTL Design</b>
-                </div>
-                <div className="flex justify-between border-b border-[#0d2238] pb-1.5">
-                  <span className="text-[#8ea3bd]">HDL Syntax:</span>
-                  <b className="text-[#00d9ff]">Verilog / SystemVerilog</b>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-[#8ea3bd]">Verification:</span>
-                  <b className="text-white">UVM / Testbench</b>
-                </div>
-              </div>
-            </div>
-
-            {/* Card 2: EDA Toolchain */}
-            <div className="card-tech p-5">
-              <h4 className="font-mono font-semibold text-xs tracking-wider text-[#00d9ff] uppercase flex items-center justify-between mb-3">
-                <span className="flex items-center gap-1.5">
-                  <Terminal className="w-3.5 h-3.5 text-[#00d9ff]" />
-                  &gt;_ EDA Toolchain
-                </span>
-                <span className="text-[#00d9ff] text-[10px] px-1.5 py-0.5 border border-[#00d9ff]/40 rounded bg-[#00d9ff]/10">
-                  ACTIVE
-                </span>
-              </h4>
-              <ul className="space-y-1.5 font-mono text-xs text-[#8ea3bd]">
-                {edaLines.map((tool) => (
-                  <li key={tool} className="flex items-center gap-2">
-                    <span className="text-[#00d9ff]">▸</span>
-                    <span>{tool}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Card 3: Sub-micron Die Specimen */}
-            <div className="card-tech p-5">
-              <div className="flex items-center justify-between font-mono text-xs text-[#8ea3bd] uppercase tracking-wider mb-2">
-                <span>Sub-micron die specimen</span>
-                <span className="text-[#00d9ff] text-[10px] font-bold">LITHOGRAPHY</span>
-              </div>
-              {data.die && (
-                <div className="w-full h-28 overflow-hidden rounded border border-[#10304d]">
-                  <img
-                    src={data.die}
-                    alt="Silicon die"
-                    className="w-full h-full object-cover filter brightness-90 hover:brightness-110 transition-all duration-300"
-                  />
-                </div>
-              )}
-            </div>
-
-          </div>
-
         </div>
       </div>
     </section>

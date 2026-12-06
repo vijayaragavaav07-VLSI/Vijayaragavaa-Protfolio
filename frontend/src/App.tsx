@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { initialPortfolioData } from './data/portfolioData';
 import { usePortfolioData } from './hooks/usePortfolioData';
@@ -11,9 +11,11 @@ import type {
   Certification,
   Education as EducationType,
   Experience as ExperienceType,
+  PortfolioData,
 } from './types/portfolio';
 
 // Components
+import { CinematicLoader } from './components/CinematicLoader';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
@@ -28,7 +30,7 @@ import { Gallery } from './components/Gallery';
 import { Contact } from './components/Contact';
 import { Resume } from './components/Resume';
 import { Footer } from './components/Footer';
-import { VChipExperience } from './components/VChipExperience';
+import { DeveloperTerminal } from './components/DeveloperTerminal';
 
 // Modals
 import { ImageLightbox } from './components/ImageLightbox';
@@ -36,180 +38,226 @@ import { DocumentViewer } from './components/DocumentViewer';
 
 export function App() {
   const navigate = useNavigate();
-  // Static fallback data (Phase 1 / Stitch data)
   const staticData = initialPortfolioData;
-
-  // Supabase live data (Phase 2). Falls back to static when not configured or empty.
   const db = usePortfolioData();
 
+  const [terminalOpen, setTerminalOpen] = useState(false);
+  const [isLightMode, setIsLightMode] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    return localStorage.getItem('vv_theme') === 'light';
+  });
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('light-theme', isLightMode);
+    localStorage.setItem('vv_theme', isLightMode ? 'light' : 'dark');
+  }, [isLightMode]);
+
+  // Ctrl+K shortcut for Developer Terminal & scroll check for Return to Floorplan
+  useEffect(() => {
+    const handleKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setTerminalOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => {
+      window.removeEventListener('keydown', handleKey);
+    };
+  }, []);
+
   // ── Effective data helpers (Supabase > static fallback) ─────────────────────
-  // Home
   const effectiveHomeName1 = staticData.home.name1;
   const effectiveHomeName2 = staticData.home.name2;
-  const effectiveHome = db.home.data ? {
-    ...staticData.home,
-    badge: db.home.data.badge_text || staticData.home.badge,
-    desc: db.home.data.hero_description || staticData.home.desc,
-    role: db.home.data.hero_title || staticData.home.role,
-    sub: db.home.data.hero_highlight || staticData.home.sub,
-    tags: (db.home.data as any).tags || staticData.home.tags,
-    photo: db.home.data.profile_image_url || staticData.home.photo,
-    cap: (db.home.data as any).status_cap || staticData.home.cap,
-    eda: (db.home.data as any).eda_tools || staticData.home.eda,
-    die: (db.home.data as any).die_specimen_url || staticData.home.die,
-  } : staticData.home;
+  const effectiveHome = db.home.data
+    ? {
+        ...staticData.home,
+        badge: db.home.data.badge_text || staticData.home.badge,
+        desc: db.home.data.hero_description || staticData.home.desc,
+        role: db.home.data.hero_title || staticData.home.role,
+        sub: db.home.data.hero_highlight || staticData.home.sub,
+        tags: (db.home.data as any).tags || staticData.home.tags,
+        photo: db.home.data.profile_image_url || staticData.home.photo,
+        cap: (db.home.data as any).status_cap || staticData.home.cap,
+        eda: (db.home.data as any).eda_tools || staticData.home.eda,
+        die: (db.home.data as any).die_specimen_url || staticData.home.die,
+      }
+    : staticData.home;
 
-  // About
-  const effectiveAbout = db.about.data ? {
-    ...staticData.about,
-    bio: db.about.data.short_bio || staticData.about.bio,
-    inst: db.about.data.institution || staticData.about.inst,
-    spec: db.about.data.specialization || staticData.about.spec,
-    focus: db.about.data.primary_focus || staticData.about.focus,
-    hw: db.about.data.target_hardware || staticData.about.hw,
-    ptitle: (db.about.data as any).philosophy_title || staticData.about.ptitle,
-    pr: ((db.about.data as any).principle_1_title || (db.about.data as any).principle_2_title || (db.about.data as any).principle_3_title)
-      ? [
-          `${(db.about.data as any).principle_1_title || ""} | ${(db.about.data as any).principle_1_desc || ""}`,
-          `${(db.about.data as any).principle_2_title || ""} | ${(db.about.data as any).principle_2_desc || ""}`,
-          `${(db.about.data as any).principle_3_title || ""} | ${(db.about.data as any).principle_3_desc || ""}`,
-        ].filter((l) => l.trim() !== "|").join("\n")
-      : staticData.about.pr,
-    profile_icon_url: (db.about.data as any).profile_icon_url || undefined,
-  } : staticData.about;
+  const effectiveAbout = db.about.data
+    ? {
+        ...staticData.about,
+        bio: db.about.data.short_bio || staticData.about.bio,
+        inst: db.about.data.institution || staticData.about.inst,
+        spec: db.about.data.specialization || staticData.about.spec,
+        focus: db.about.data.primary_focus || staticData.about.focus,
+        hw: db.about.data.target_hardware || staticData.about.hw,
+        ptitle: (db.about.data as any).philosophy_title || staticData.about.ptitle,
+        pr:
+          (db.about.data as any).principle_1_title ||
+          (db.about.data as any).principle_2_title ||
+          (db.about.data as any).principle_3_title
+            ? [
+                `${(db.about.data as any).principle_1_title || ''} | ${(db.about.data as any).principle_1_desc || ''}`,
+                `${(db.about.data as any).principle_2_title || ''} | ${(db.about.data as any).principle_2_desc || ''}`,
+                `${(db.about.data as any).principle_3_title || ''} | ${(db.about.data as any).principle_3_desc || ''}`,
+              ]
+                .filter((l) => l.trim() !== '|')
+                .join('\n')
+            : staticData.about.pr,
+        profile_icon_url: (db.about.data as any).profile_icon_url || undefined,
+      }
+    : staticData.about;
 
-  // Skills
-  const effectiveSkills: SkillCategory[] = db.skills.data.length > 0
-    ? (() => {
-        const grouped = new Map<string, typeof db.skills.data>();
-        db.skills.data.forEach((s) => {
-          if (!grouped.has(s.category)) grouped.set(s.category, []);
-          grouped.get(s.category)!.push(s);
-        });
-        return Array.from(grouped.entries()).map(([cat, items]) => ({
-          name: cat,
-          tag: cat.toUpperCase(),
-          desc: items[0]?.description || '',
-          items: items.map((i) => `${i.name}${i.technology ? ' | ' + i.technology : ''}`).join('\n'),
-          foot: '',
-        }));
-      })()
-    : staticData.skills;
+  const effectiveSkills: SkillCategory[] =
+    db.skills.data.length > 0
+      ? (() => {
+          const grouped = new Map<string, typeof db.skills.data>();
+          db.skills.data.forEach((s) => {
+            if (!grouped.has(s.category)) grouped.set(s.category, []);
+            grouped.get(s.category)!.push(s);
+          });
+          return Array.from(grouped.entries()).map(([cat, items]) => ({
+            name: cat,
+            tag: cat.toUpperCase(),
+            desc: items[0]?.description || '',
+            items: items.map((i) => `${i.name}${i.technology ? ' | ' + i.technology : ''}`).join('\n'),
+            foot: '',
+          }));
+        })()
+      : staticData.skills;
 
-  // Projects
-  const effectiveProjects: Project[] = db.projects.data.length > 0
-    ? db.projects.data
-        .filter((p) => p.published)
-        .map((p) => ({
-          title: p.title,
-          subtitle: p.short_description,
-          tags: Array.isArray(p.technologies) ? p.technologies.join(', ') : '',
-          desc: p.description,
-          role: p.role,
-          status: p.status,
-          link: p.github_url || p.project_url || undefined,
-          img: p.image_url || undefined,
-        }))
-    : staticData.projects;
+  const effectiveProjects: Project[] =
+    db.projects.data.length > 0
+      ? db.projects.data
+          .filter((p) => p.published)
+          .map((p) => ({
+            title: p.title,
+            subtitle: p.short_description,
+            tags: Array.isArray(p.technologies) ? p.technologies.join(', ') : '',
+            desc: p.description,
+            role: p.role,
+            status: p.status,
+            link: p.github_url || p.project_url || undefined,
+            img: p.image_url || undefined,
+          }))
+      : staticData.projects;
 
-  // Hackathons
-  const effectiveHackathons: Hackathon[] = db.hackathons.data.length > 0
-    ? db.hackathons.data
-        .filter((h) => h.published)
-        .map((h) => ({
-          award: h.award,
-          level: h.level,
-          title: h.title,
-          desc: h.description,
-          role: h.role,
-          team: h.team_size || '',
-          outcome: h.outcome || '',
-          img: h.image_url || undefined,
-          prototype_label: (h as any).prototype_label || undefined,
-          sprint_label: (h as any).sprint_label || undefined,
-        }))
-    : staticData.hackathons;
+  const effectiveHackathons: Hackathon[] =
+    db.hackathons.data.length > 0
+      ? db.hackathons.data
+          .filter((h) => h.published)
+          .map((h) => ({
+            award: h.award,
+            level: h.level,
+            title: h.title,
+            desc: h.description,
+            role: h.role,
+            team: h.team_size || '',
+            outcome: h.outcome || '',
+            img: h.image_url || undefined,
+            prototype_label: (h as any).prototype_label || undefined,
+            sprint_label: (h as any).sprint_label || undefined,
+          }))
+      : staticData.hackathons;
 
-  // Achievements
-  const effectiveAchievements: Achievement[] = db.achievements.data.length > 0
-    ? db.achievements.data
-        .filter((a) => a.published)
-        .map((a) => ({
-          title: a.title,
-          org: a.organization,
-          date: a.achievement_date || undefined,
-          desc: a.description,
-          link: a.verification_url || undefined,
-          img: a.image_url || undefined,
-        }))
-    : staticData.achievements;
+  const effectiveAchievements: Achievement[] =
+    db.achievements.data.length > 0
+      ? db.achievements.data
+          .filter((a) => a.published)
+          .map((a) => ({
+            title: a.title,
+            org: a.organization,
+            date: a.achievement_date || undefined,
+            desc: a.description,
+            link: a.verification_url || undefined,
+            img: a.image_url || undefined,
+          }))
+      : staticData.achievements;
 
-  // Certifications
-  const effectiveCerts: Certification[] = db.certifications.data.length > 0
-    ? db.certifications.data
-        .filter((c) => c.published)
-        .map((c) => ({
-          org: c.organization,
-          title: c.title,
-          desc: c.description,
-          year: c.issued_date,
-          cid: c.certificate_id || '',
-          link: c.verification_url || undefined,
-        }))
-    : staticData.certs;
+  const effectiveCerts: Certification[] =
+    db.certifications.data.length > 0
+      ? db.certifications.data
+          .filter((c) => c.published)
+          .map((c) => ({
+            org: c.organization,
+            title: c.title,
+            desc: c.description,
+            year: c.issued_date,
+            cid: c.certificate_id || '',
+            link: c.verification_url || undefined,
+          }))
+      : staticData.certs;
 
-  // Education
-  const effectiveEducation: EducationType[] = db.education.data.length > 0
-    ? db.education.data
-        .filter((e) => e.published)
-        .map((e) => ({
-          inst: e.institution,
-          degree: e.degree,
-          dept: e.department,
-          dur: [e.start_date, e.end_date].filter(Boolean).join(' – ') || '',
-          desc: e.description || '',
-        }))
-    : staticData.education;
+  const effectiveEducation: EducationType[] =
+    db.education.data.length > 0
+      ? db.education.data
+          .filter((e) => e.published)
+          .map((e) => ({
+            inst: e.institution,
+            degree: e.degree,
+            dept: e.department,
+            dur: [e.start_date, e.end_date].filter(Boolean).join(' – ') || '',
+            desc: e.description || '',
+          }))
+      : staticData.education;
 
-  // Experience
-  const effectiveExperience: ExperienceType[] = db.experience.data.length > 0
-    ? db.experience.data
-        .filter((e) => e.published)
-        .map((e) => ({
-          org: e.organization,
-          role: e.position,
-          dur: [e.start_date, e.end_date].filter(Boolean).join(' – ') || '',
-          desc: e.description,
-          tech: Array.isArray(e.technologies) ? e.technologies.join(', ') : '',
-        }))
-    : staticData.experience;
+  const effectiveExperience: ExperienceType[] =
+    db.experience.data.length > 0
+      ? db.experience.data
+          .filter((e) => e.published)
+          .map((e) => ({
+            org: e.organization,
+            role: e.position,
+            dur: [e.start_date, e.end_date].filter(Boolean).join(' – ') || '',
+            desc: e.description,
+            tech: Array.isArray(e.technologies) ? e.technologies.join(', ') : '',
+          }))
+      : staticData.experience;
 
-  // Gallery
-  const effectiveGallery: GalleryItem[] = db.gallery.data.length > 0
-    ? db.gallery.data
-        .filter((g) => g.published)
-        .map((g) => ({
-          cap: g.caption || g.title,
-          cat: g.category || undefined,
-          img: g.image_url,
-        }))
-    : staticData.gallery;
+  const effectiveGallery: GalleryItem[] =
+    db.gallery.data.length > 0
+      ? db.gallery.data
+          .filter((g) => g.published)
+          .map((g) => ({
+            cap: g.caption || g.title,
+            cat: g.category || undefined,
+            img: g.image_url,
+          }))
+      : staticData.gallery;
 
-  // Contact
-  const effectiveContact = db.contact.data ? {
-    ...staticData.contact,
-    email: db.contact.data.email || staticData.contact.email,
-    linkedin: db.contact.data.linkedin_url || staticData.contact.linkedin,
-    github: db.contact.data.github_url || staticData.contact.github,
-    youtube: db.contact.data.youtube_url || staticData.contact.youtube,
-  } : staticData.contact;
+  const effectiveContact = db.contact.data
+    ? {
+        ...staticData.contact,
+        email: db.contact.data.email || staticData.contact.email,
+        linkedin: db.contact.data.linkedin_url || staticData.contact.linkedin,
+        github: db.contact.data.github_url || staticData.contact.github,
+        youtube: db.contact.data.youtube_url || staticData.contact.youtube,
+      }
+    : staticData.contact;
 
-  // Resume
-  const effectiveResume = db.resume.data ? {
-    ...staticData.resume,
-    fname: db.resume.data.file_name || staticData.resume.fname,
-    file: db.resume.data.file_url || staticData.resume.file,
-  } : staticData.resume;
+  const effectiveResume = db.resume.data
+    ? {
+        ...staticData.resume,
+        fname: db.resume.data.file_name || staticData.resume.fname,
+        file: db.resume.data.file_url || staticData.resume.file,
+      }
+    : staticData.resume;
+
+  const effectivePortfolioData: PortfolioData = {
+    home: effectiveHome,
+    about: effectiveAbout,
+    skills: effectiveSkills,
+    projects: effectiveProjects,
+    hackathons: effectiveHackathons,
+    achievements: effectiveAchievements,
+    certs: effectiveCerts,
+    education: effectiveEducation,
+    experience: effectiveExperience,
+    gallery: effectiveGallery,
+    contact: effectiveContact,
+    resume: effectiveResume,
+  };
 
   // Modal states
   const [lightbox, setLightbox] = useState<{
@@ -233,7 +281,6 @@ export function App() {
     filename: '',
   });
 
-  // Smooth scroll handler
   const handleNavigate = (sectionId: string) => {
     const targetId = sectionId === 'certs' ? 'certificates' : sectionId;
     const element = document.getElementById(targetId);
@@ -242,19 +289,17 @@ export function App() {
     }
   };
 
-  // Hackathon examine architecture handler
   const handleExamineArchitecture = (hackathon: Hackathon) => {
     if (hackathon.img) {
       setLightbox({
         isOpen: true,
         imageUrl: hackathon.img,
         caption: hackathon.title,
-        subcaption: `${hackathon.award} • LIVE PROTOTYPE BENCH (36-HR SPRINT)`,
+        subcaption: `${hackathon.award} • LIVE PROTOTYPE BENCH`,
       });
     }
   };
 
-  // Gallery image preview handler
   const handleOpenGallery = (item: GalleryItem) => {
     setLightbox({
       isOpen: true,
@@ -264,7 +309,6 @@ export function App() {
     });
   };
 
-  // Resume document viewer handler
   const handleOpenViewer = () => {
     setViewer({
       isOpen: true,
@@ -274,75 +318,74 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#02060d] text-[#f0f6fc] flex flex-col selection:bg-[#00d9ff]/30 selection:text-white relative">
-      {/* 2-Second Centered V-Chip Loader & Permanent Floating V-Chip */}
-      <VChipExperience />
+    <div className="min-h-screen bg-[#0c0d10] text-[#f8fafc] flex flex-col selection:bg-[#f59e0b]/30 selection:text-white relative">
+      {/* 3-Second Cinematic Semiconductor Loading Experience */}
+      <CinematicLoader />
 
       {/* Fixed Sticky Header */}
       <Header
         name1={effectiveHomeName1}
         name2={effectiveHomeName2}
         onNavigate={handleNavigate}
+        onToggleTerminal={() => setTerminalOpen((o) => !o)}
+        onViewResume={handleOpenViewer}
+        isLightMode={isLightMode}
+        onToggleTheme={() => setIsLightMode((prev) => !prev)}
       />
 
       {/* Supabase connection status banner (dev-mode only) */}
       {!db.isSupabaseConfigured && import.meta.env.DEV && (
-        <div className="fixed bottom-4 right-4 z-50 bg-[#07111f] border border-[#fbbf24] rounded px-4 py-2 text-xs font-mono text-[#fbbf24] max-w-xs shadow-lg">
-          ⚠️ Supabase not configured — using static data.
-          <br />
-          <span className="text-[#8ea3bd]">Copy .env.example → .env and add credentials.</span>
+        <div className="fixed bottom-16 right-5 z-30 bg-[#16181f]/95 border border-[#f59e0b]/50 rounded-lg px-3.5 py-2 text-[11px] font-mono text-[#fbbf24] max-w-xs shadow-lg">
+          Supabase not configured — using static portfolio data.
         </div>
       )}
 
       {/* Main Content Sections */}
       <main className="flex-1">
-        {/* 1. HOME SECTION */}
+        {/* HOME HERO */}
         <Hero
           data={effectiveHome}
+          resumeFile={effectiveResume.file}
+          resumeFilename={effectiveResume.fname}
           onNavigate={handleNavigate}
+          onViewResume={handleOpenViewer}
         />
 
-        {/* 2. ABOUT SECTION */}
-        <About data={effectiveAbout} />
+        {/* ABOUT */}
+        <About data={effectiveAbout} photo={effectiveHome.photo} />
 
-        {/* 3. SKILLS SECTION */}
+        {/* SKILLS */}
         <Skills skills={effectiveSkills} />
 
-        {/* 4. PROJECTS SECTION */}
+        {/* PROJECTS */}
         <Projects projects={effectiveProjects} />
 
-        {/* 5. HACKATHONS SECTION */}
+        {/* HACKATHONS */}
         <Hackathons
           hackathons={effectiveHackathons}
           onExamineArchitecture={handleExamineArchitecture}
         />
 
-        {/* 6. ACHIEVEMENTS SECTION */}
+        {/* AWARDS / ACHIEVEMENTS */}
         <Achievements achievements={effectiveAchievements} />
 
-        {/* 7. CERTIFICATIONS SECTION */}
+        {/* CERTIFICATIONS */}
         <Certifications certs={effectiveCerts} />
 
-        {/* 8. EDUCATION SECTION */}
+        {/* EDUCATION */}
         <Education education={effectiveEducation} />
 
-        {/* 9. EXPERIENCE SECTION */}
+        {/* EXPERIENCE */}
         <Experience experience={effectiveExperience} />
 
-        {/* 10. GALLERY SECTION */}
-        <Gallery
-          gallery={effectiveGallery}
-          onOpenLightbox={handleOpenGallery}
-        />
+        {/* GALLERY */}
+        <Gallery gallery={effectiveGallery} onOpenLightbox={handleOpenGallery} />
 
-        {/* 11. CONTACT SECTION */}
+        {/* CONTACT */}
         <Contact data={effectiveContact} />
 
-        {/* 12. RESUME SECTION */}
-        <Resume
-          data={effectiveResume}
-          onViewViewer={handleOpenViewer}
-        />
+        {/* RESUME */}
+        <Resume data={effectiveResume} onViewViewer={handleOpenViewer} />
       </main>
 
       {/* FOOTER & DISCREET ADMIN LOGIN */}
@@ -350,6 +393,14 @@ export function App() {
         name1={effectiveHomeName1}
         name2={effectiveHomeName2}
         onAdminClick={() => navigate('/admin/login')}
+      />
+
+      {/* Independent Floating Developer Terminal */}
+      <DeveloperTerminal
+        data={effectivePortfolioData}
+        isOpen={terminalOpen}
+        onToggle={() => setTerminalOpen((o) => !o)}
+        onNavigate={handleNavigate}
       />
 
       {/* Lightbox Modal */}

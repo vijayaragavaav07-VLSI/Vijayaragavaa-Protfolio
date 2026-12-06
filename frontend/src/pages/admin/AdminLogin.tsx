@@ -3,12 +3,14 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { supabase } from '../../lib/supabase';
 import { Lock, Mail, Key, Loader2, ArrowLeft } from 'lucide-react';
+import { checkRateLimit, isValidEmail } from '../../utils/security';
 
 export const AdminLogin = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [isLoggingIn, setIsLoggingIn] = useState(false);
+  const [failedAttempts, setFailedAttempts] = useState(0);
   
   const { session, isAdmin, refreshAdminStatus } = useAuth();
   const navigate = useNavigate();
@@ -25,24 +27,39 @@ export const AdminLogin = () => {
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+
+    if (failedAttempts >= 5) {
+      const limit = checkRateLimit('admin_login_lockout', 30000);
+      if (!limit.allowed) {
+        setError(`Too many failed attempts. Please wait ${limit.remainingSeconds}s before trying again.`);
+        return;
+      }
+      setFailedAttempts(0);
+    }
+
+    if (!isValidEmail(email) || password.length < 6) {
+      setError('Invalid credentials. Please try again.');
+      return;
+    }
+
     setIsLoggingIn(true);
 
     try {
       const { error: signInError } = await supabase.auth.signInWithPassword({
-        email,
+        email: email.trim(),
         password,
       });
 
       if (signInError) {
         throw signInError;
       }
-      
-      // Wait for auth context to update and check admin status
+
+      setFailedAttempts(0);
       await refreshAdminStatus();
 
-    } catch (err: any) {
-      console.error('Login error:', err);
-      setError(err.message || 'Failed to authenticate');
+    } catch {
+      setFailedAttempts((prev) => prev + 1);
+      setError('Invalid credentials. Please try again.');
     } finally {
       setIsLoggingIn(false);
     }

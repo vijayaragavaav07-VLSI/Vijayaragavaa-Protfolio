@@ -22,13 +22,13 @@ export const initialPortfolioData: PortfolioData = {
     name: "VIJAYARAGAVAA V",
     role: "Aspiring RTL Design & Verification Engineer",
     inst: "RMK College of Eng. & Tech",
-    spec: "Electronics – VLSI",
+    spec: "EE - VLSI (Design & Technology)",
     focus: "Front-End Digital Design",
-    hw: "Xilinx Artix-7 / Spartan FPGA",
+    hw: "FPGA • ASIC • SoC",
     status: "AVAILABLE FOR INTERNSHIPS",
     disc: "Electronics & Communication (VLSI Specialization)",
     ptitle: "Silicon Engineering Philosophy",
-    bio: "I am an electronics engineer intensely focused on the semiconductor domain. Rather than abstract high-level software, my passion lies in translating complex algorithmic specifications directly into optimized register-transfer level (RTL) architectures that operate deterministically at the silicon layer.\nI focus on timing closure, clock-domain crossing (CDC), minimal area footprints, and low-power dissipation, building digital blocks and FPGA implementations with verification-first discipline.",
+    bio: "I am a passionate VLSI Engineering student with a strong interest in RTL Design, Verilog HDL, FPGA Development, Digital Electronics, and Semiconductor Technology.\nI enjoy designing and developing digital systems, understanding hardware architectures, and transforming theoretical concepts into practical implementations.\nI am continuously improving my technical skills through hands-on projects, practical learning, and exploring industry-relevant tools such as Xilinx Vivado.\nI am also interested in SystemVerilog, Design Verification, and emerging technologies that combine AI with VLSI.\nMy career goal is to become a skilled RTL Design Engineer and Design Verification Engineer, contributing to the development of innovative, efficient, and reliable digital hardware solutions.",
     pr: "DETERMINISM | Synchronous state machine design with clean hazard-free transitions.\nROBUST CO-VERIFICATION | Self-checking directed testbenches with corner-case assertion coverage.\nPHYSICAL REALITY | Designing RTL with clear awareness of LUT utilization, wire delays & setup times."
   },
   skills: [

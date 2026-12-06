@@ -1,216 +1,173 @@
 import React from 'react';
 import type { AboutData } from '../types/portfolio';
 import { SectionHeader } from './SectionHeader';
-import { Cpu, ShieldCheck, Zap, Layers } from 'lucide-react';
+import { Cpu, ShieldCheck, Zap, Layers, Target } from 'lucide-react';
+import profilePhoto from '../assets/profile_photo.jpg';
 
 interface AboutProps {
   data: AboutData;
+  photo?: string;
 }
 
-export const About: React.FC<AboutProps> = ({ data }) => {
+export const About: React.FC<AboutProps> = ({ data, photo }) => {
+  const avatarSrc = photo || data.profile_icon_url || profilePhoto;
   const bioParagraphs = data.bio.split('\n').filter(Boolean);
-  const principles = data.pr.split('\n').map((line, idx) => {
-    const parts = line.split('|');
-    return {
-      num: `0${idx + 1}`,
-      title: (parts[0] || '').trim(),
-      desc: (parts[1] || '').trim(),
-    };
-  });
 
   const profileSpecs = [
-    { label: 'Institution', val: data.inst },
-    { label: 'Specialization', val: data.spec },
-    { label: 'Primary Focus', val: data.focus },
-    { label: 'Target Hardware', val: data.hw },
+    { label: 'Institution', val: data.inst || 'RMK College of Eng. & Tech' },
+    { label: 'Specialization', val: data.spec || 'EE - VLSI (Design & Technology)' },
+    { label: 'Primary Focus', val: data.focus || 'Front-End Digital Design' },
+    { label: 'Target Hardware', val: data.hw || 'FPGA • ASIC • SoC' },
   ];
 
-  const principleIcons = [
-    <ShieldCheck className="w-5 h-5 text-[#00d9ff]" key="1" />,
-    <Zap className="w-5 h-5 text-[#38bdf8]" key="2" />,
-    <Cpu className="w-5 h-5 text-[#34d399]" key="3" />,
+  const technicalInterests = [
+    {
+      label: 'RTL DESIGN',
+      sub: 'Verilog & SystemVerilog',
+      icon: <Cpu className="w-4 h-4 text-[#fb923c]" />,
+    },
+    {
+      label: 'FPGA DESIGN',
+      sub: 'Synthesis & Bitstream',
+      icon: <Zap className="w-4 h-4 text-[#fbbf24]" />,
+    },
+    {
+      label: 'ASIC DESIGN',
+      sub: 'Digital Hardware Flow',
+      icon: <Layers className="w-4 h-4 text-[#f59e0b]" />,
+    },
+    {
+      label: 'DESIGN VERIFICATION',
+      sub: 'Self-Checking Testbenches',
+      icon: <ShieldCheck className="w-4 h-4 text-[#34d399]" />,
+    },
   ];
 
   return (
-    <section className="py-10 md:py-14 border-t border-[#102a45]/80 relative" id="about">
-      <div className="max-w-[1560px] mx-auto px-4 sm:px-6">
+    <section className="py-14 md:py-20 border-t border-white/10 relative" id="about">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6">
         <SectionHeader
           num="01"
           label="ENGINEERING DOSSIER"
           title="ABOUT ME"
-          meta={`DISCIPLINE: ${data.disc || 'ELECTRONICS & COMMUNICATION ENGINEERING'}`}
+          meta={`DISCIPLINE: ${data.disc || 'ELECTRONICS & COMMUNICATION (VLSI SPECIALIZATION)'}`}
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+          {/* Left Column: Profile Card (5 cols) */}
+          <div className="lg:col-span-5 silicon-panel p-6 sm:p-8 flex flex-col">
+            {/* TOP: Profile Photograph (375px desktop) + Name & Subtitle */}
+            <div>
+              <div className="w-full h-72 sm:h-80 lg:h-[375px] rounded-2xl overflow-hidden border border-[#f59e0b]/45 bg-[#14161b] shadow-[0_14px_36px_rgba(0,0,0,0.55)] mb-5">
+                <img
+                  src={avatarSrc}
+                  alt="VIJAYARAGAVAA V"
+                  className="w-full h-full object-cover object-[50%_20%]"
+                />
+              </div>
 
-          {/* ── Left Column: Profile Card ── */}
-          <div className="card-tech p-5 sm:p-6 flex flex-col">
-
-            {/* Profile Header */}
-            <div className="flex items-center gap-4 mb-5">
-              {data.profile_icon_url ? (
-                <div className="w-14 h-14 border border-[#00d9ff] rounded-lg overflow-hidden bg-[#062434] shadow-[0_0_15px_rgba(0,217,255,0.25)] flex items-center justify-center shrink-0">
-                  <img
-                    src={data.profile_icon_url}
-                    alt={data.name}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              ) : (
-                <div className="w-14 h-14 border border-[#00d9ff] rounded-lg flex items-center justify-center font-mono font-bold text-xl text-[#00d9ff] bg-[#062434] shadow-[0_0_15px_rgba(0,217,255,0.25)] shrink-0">
-                  {'<V/>'}
-                </div>
-              )}
-              <div>
-                <h3 className="text-xl sm:text-2xl font-bold uppercase tracking-tight text-white">
-                  {data.name}
+              <div className="mb-4">
+                <h3
+                  className="font-bold uppercase tracking-tight text-white"
+                  style={{ fontSize: 'clamp(1.25rem, 1.8vw, 1.55rem)' }}
+                >
+                  {data.name || 'VIJAYARAGAVAA V'}
                 </h3>
-                <p className="font-mono text-xs text-[#00d9ff] tracking-wide">
-                  {data.role}
+                <p className="font-mono text-xs sm:text-[13px] text-[#fb923c] tracking-wide mt-1">
+                  {data.role || 'Aspiring RTL Design & Verification Engineer'}
                 </p>
               </div>
             </div>
 
-            {/* Four Information Rows */}
-            <div className="space-y-2.5 font-mono text-xs">
+            {/* LOWER: Complete 2 × 2 Academic Grid */}
+            <div className="mt-auto pt-6 pb-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
               {profileSpecs.map((item) => (
                 <div
                   key={item.label}
-                  className="flex justify-between items-center py-2 border-t border-[#102a45]/70"
+                  className="bg-[#0e1015]/95 border border-white/10 hover:border-[#f59e0b]/40 rounded-xl p-3.5 flex flex-col justify-between transition-colors"
                 >
-                  <span className="text-[#8ea3bd]">{item.label}:</span>
-                  <b className="text-[#e2e8f0] text-right font-semibold">{item.val}</b>
+                  <div className="font-mono text-[10px] text-[#9ca3af] uppercase tracking-wider flex items-center gap-1.5 mb-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#f59e0b]/80 shrink-0" />
+                    <span>{item.label}</span>
+                  </div>
+                  <div className="font-mono text-xs sm:text-[12.5px] font-semibold text-white leading-snug break-words">
+                    {item.val}
+                  </div>
                 </div>
               ))}
             </div>
 
-            {/* ── VLSI ENGINEERING PROFILE ── */}
-            <div className="mt-5 pt-4 border-t border-[#102a45]/70">
-              <div className="flex items-center justify-between mb-3">
-                <h4 className="font-mono font-bold text-xs text-[#00d9ff] tracking-wider uppercase flex items-center gap-2">
-                  <Cpu className="w-3.5 h-3.5" />
-                  VLSI ENGINEERING PROFILE
-                </h4>
-                <span className="text-[10px] font-mono text-[#8ea3bd] uppercase tracking-wider">CORE FOCUS</span>
-              </div>
-
-              {/* A. Engineering Interests — 2×2 grid */}
-              <div className="grid grid-cols-2 gap-2.5 mb-3.5">
-                {/* RTL Design */}
-                <div className="bg-[#051528] border border-[#00d9ff]/30 hover:border-[#00d9ff] p-3 rounded-lg transition-all duration-200 hover:shadow-[0_0_12px_rgba(0,217,255,0.15)] group">
-                  <div className="flex items-center gap-1.5 mb-1.5">
-                    <Cpu className="w-3.5 h-3.5 text-[#00d9ff] group-hover:scale-110 transition-transform shrink-0" />
-                    <h5 className="text-[11px] font-bold text-white uppercase tracking-tight leading-tight">RTL Design</h5>
-                  </div>
-                  <p className="text-[10px] text-[#8ea3bd] font-mono leading-tight">Verilog, SystemVerilog.</p>
-                </div>
-
-                {/* FPGA Design */}
-                <div className="bg-[#051528] border border-[#00d9ff]/30 hover:border-[#00d9ff] p-3 rounded-lg transition-all duration-200 hover:shadow-[0_0_12px_rgba(0,217,255,0.15)] group">
-                  <div className="flex items-center gap-1.5 mb-1.5">
-                    <Zap className="w-3.5 h-3.5 text-[#38bdf8] group-hover:scale-110 transition-transform shrink-0" />
-                    <h5 className="text-[11px] font-bold text-white uppercase tracking-tight leading-tight">FPGA Design</h5>
-                  </div>
-                  <p className="text-[10px] text-[#8ea3bd] font-mono leading-tight">Digital implementation.</p>
-                </div>
-
-                {/* ASIC Design */}
-                <div className="bg-[#051528] border border-[#00d9ff]/30 hover:border-[#00d9ff] p-3 rounded-lg transition-all duration-200 hover:shadow-[0_0_12px_rgba(0,217,255,0.15)] group">
-                  <div className="flex items-center gap-1.5 mb-1.5">
-                    <Layers className="w-3.5 h-3.5 text-[#00d9ff] group-hover:scale-110 transition-transform shrink-0" />
-                    <h5 className="text-[11px] font-bold text-white uppercase tracking-tight leading-tight">ASIC Design</h5>
-                  </div>
-                  <p className="text-[10px] text-[#8ea3bd] font-mono leading-tight">Digital hardware.</p>
-                </div>
-
-                {/* Design Verification */}
-                <div className="bg-[#051528] border border-[#00d9ff]/30 hover:border-[#00d9ff] p-3 rounded-lg transition-all duration-200 hover:shadow-[0_0_12px_rgba(0,217,255,0.15)] group">
-                  <div className="flex items-center gap-1.5 mb-1.5">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#34d399] group-hover:scale-110 transition-transform shrink-0" />
-                    <h5 className="text-[11px] font-bold text-white uppercase tracking-tight leading-tight">Design Verification</h5>
-                  </div>
-                  <p className="text-[10px] text-[#8ea3bd] font-mono leading-tight">Simulation, Testbench.</p>
-                </div>
-              </div>
-
-              {/* B. Engineering Mindset */}
-              <div className="bg-[#05172b] border border-[#00d9ff]/40 rounded-lg p-3 mb-3.5 shadow-[inset_0_0_15px_rgba(0,217,255,0.06)]">
-                <div className="font-mono text-xs font-bold text-[#00d9ff] tracking-wider uppercase mb-1.5 flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#00d9ff] animate-pulse shrink-0" />
-                  THINK. DESIGN. BUILD.
-                </div>
-                <p className="text-[11px] text-[#cbd5e1] leading-relaxed">
-                  Transforming digital logic concepts into practical hardware solutions.
-                </p>
-              </div>
-
-              {/* C. Current Engineering Focus */}
-              <div>
-                <div className="text-[10px] font-mono text-[#8ea3bd] tracking-wider uppercase mb-1.5">
-                  CURRENT ENGINEERING FOCUS:
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {['RTL Design', 'FPGA Implementation', 'Design Verification'].map((tag) => (
-                    <span
-                      key={tag}
-                      className="border border-[#00d9ff]/35 bg-[#06182c] text-[#7dd3fc] font-mono text-[10.5px] px-2.5 py-1 rounded tracking-wide hover:border-[#00d9ff] transition-colors"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Footer — internship & verification */}
-            <div className="flex justify-between items-center pt-4 border-t border-[#102a45]/70 text-xs font-mono mt-5">
-              <span className="text-[#34d399] flex items-center gap-2">
+            {/* BOTTOM: Horizontal Divider + Internship Availability */}
+            <div className="pt-5 border-t border-white/10 flex items-center justify-between font-mono text-xs">
+              <span className="text-[#34d399] flex items-center gap-2 font-semibold">
                 <span className="w-2 h-2 rounded-full bg-[#34d399] animate-pulse" />
-                {data.status || 'AVAILABLE FOR HIRE'}
+                {data.status || 'AVAILABLE FOR INTERNSHIPS'}
               </span>
-              <span className="text-[#8ea3bd] text-[10px] tracking-wider uppercase">STATUS: VERIFIED</span>
+              <span className="text-[#9ca3af] text-[10.5px] tracking-wider">STATUS: VERIFIED</span>
             </div>
           </div>
 
-          {/* ── Right Column: Engineering Philosophy & Principles ── */}
-          <div className="card-tech p-5 sm:p-6 flex flex-col">
-            <div>
-              <h3 className="text-lg sm:text-xl font-bold uppercase text-white mb-4 flex items-center gap-2.5">
-                <span className="font-mono text-xs px-2 py-0.5 rounded bg-[#00d9ff]/15 text-[#00d9ff] border border-[#00d9ff]/30">01</span>
-                <span>{data.ptitle || 'ARCHITECTURAL TENETS'}</span>
+          {/* Right Column: Engineering Philosophy, Career Objective & VLSI Profile Cards (7 cols) */}
+          <div className="lg:col-span-7 flex flex-col gap-6">
+            <div className="silicon-panel p-6 sm:p-8">
+              <div className="font-mono text-[11px] font-semibold text-[#fb923c] uppercase tracking-[0.2em] mb-2">
+                {data.ptitle || 'SILICON ENGINEERING PHILOSOPHY'}
+              </div>
+              <h3
+                className="font-bold text-white tracking-tight mb-5 leading-snug"
+                style={{ fontSize: 'clamp(1.35rem, 2.2vw, 1.85rem)' }}
+              >
+                Translating Algorithmic Logic into Deterministic Silicon
               </h3>
 
-              <div className="space-y-3 text-sm sm:text-base text-[#8ea3bd] font-normal leading-relaxed mb-6">
+              <div
+                className="space-y-3.5 text-[#cbd5e1] leading-relaxed mb-7"
+                style={{ fontSize: 'clamp(0.875rem, 0.95vw, 0.975rem)' }}
+              >
                 {bioParagraphs.map((para, i) => (
                   <p key={i}>{para}</p>
                 ))}
               </div>
+
+              {/* Career Objective Card */}
+              <div className="bg-[#0e1015]/95 border-l-2 border-[#f59e0b] rounded-r-xl p-4 sm:p-5">
+                <div className="flex items-center gap-2 font-mono text-[11px] font-bold text-[#fbbf24] uppercase tracking-wider mb-1.5">
+                  <Target className="w-4 h-4" />
+                  <span>CAREER OBJECTIVE</span>
+                </div>
+                <p
+                  className="text-[#cbd5e1] leading-relaxed"
+                  style={{ fontSize: 'clamp(0.825rem, 0.9vw, 0.925rem)' }}
+                >
+                  Seeking RTL Design, Design Verification, and FPGA Hardware Engineering opportunities where verification-first architecture, clean timing closure, and deterministic digital systems drive next-generation silicon products.
+                </p>
+              </div>
             </div>
 
-            {/* Principles Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-4 border-t border-[#102a45]/70 mt-auto">
-              {principles.map((pr, idx) => (
-                <div
-                  key={pr.num}
-                  className="bg-[#051528] border border-[#102a45] p-3.5 rounded-lg hover:border-[#00d9ff]/50 transition-colors"
-                >
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="font-mono text-[10px] text-[#00d9ff] font-bold tracking-wider">
-                      {pr.num} // PRINCIPLE
-                    </span>
-                    {principleIcons[idx % principleIcons.length]}
+            {/* VLSI Engineering Profile Cards */}
+            <div className="silicon-panel p-6 sm:p-8">
+              <div className="font-mono text-[11px] font-semibold text-[#fbbf24] uppercase tracking-[0.2em] mb-4">
+                VLSI ENGINEERING PROFILE
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                {technicalInterests.map((item) => (
+                  <div
+                    key={item.label}
+                    className="bg-[#0e1015]/95 border border-white/10 rounded-xl p-4 hover:border-[#f59e0b]/45 transition-colors"
+                  >
+                    <div className="flex items-center gap-2.5 mb-1">
+                      {item.icon}
+                      <span className="text-sm font-bold text-white uppercase tracking-tight">
+                        {item.label}
+                      </span>
+                    </div>
+                    <p className="font-mono text-[11.5px] text-[#9ca3af]">{item.sub}</p>
                   </div>
-                  <h4 className="font-bold text-xs uppercase text-white mb-1 tracking-wide">
-                    {pr.title}
-                  </h4>
-                  <p className="text-[11px] text-[#8ea3bd] leading-relaxed">
-                    {pr.desc}
-                  </p>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
-
         </div>
       </div>
     </section>

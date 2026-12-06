@@ -1,5 +1,6 @@
 import React from 'react';
 import { X, Download, FileText } from 'lucide-react';
+import { sanitizeUrl } from '../utils/security';
 
 interface DocumentViewerProps {
   isOpen: boolean;
@@ -16,9 +17,11 @@ export const DocumentViewer: React.FC<DocumentViewerProps> = ({
 }) => {
   if (!isOpen) return null;
 
+  const safeDocumentUrl = sanitizeUrl(documentUrl, { allowBlob: true, fallback: '/resume.pdf' });
+
   const handleDownload = () => {
     const link = document.createElement('a');
-    link.href = documentUrl;
+    link.href = safeDocumentUrl;
     link.download = filename;
     document.body.appendChild(link);
     link.click();
@@ -31,18 +34,18 @@ export const DocumentViewer: React.FC<DocumentViewerProps> = ({
       onClick={onClose}
     >
       <div
-        className="relative max-w-5xl w-full h-[90vh] bg-[#07111f] border border-[#00d9ff] rounded-lg p-5 sm:p-6 shadow-[0_0_50px_rgba(0,217,255,0.3)] flex flex-col"
+        className="relative max-w-5xl w-full h-[90vh] bg-[#14161b] border border-[#f59e0b]/60 rounded-2xl p-5 sm:p-6 shadow-[0_0_50px_rgba(245,158,11,0.22)] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header bar */}
-        <div className="flex justify-between items-center mb-4 pb-3 border-b border-[#0d2238]">
+        <div className="flex justify-between items-center mb-4 pb-3 border-b border-white/10">
           <div className="flex items-center gap-2.5">
-            <FileText className="w-5 h-5 text-[#00d9ff]" />
+            <FileText className="w-5 h-5 text-[#f59e0b]" />
             <div>
               <h3 className="font-mono text-sm sm:text-base font-bold text-white uppercase tracking-wider">
                 {filename}
               </h3>
-              <p className="font-mono text-[11px] text-[#8ea3bd]">
+              <p className="font-mono text-[11px] text-[#9ca3af]">
                 RTL & VLSI Engineering Dossier Viewer
               </p>
             </div>
@@ -69,7 +72,7 @@ export const DocumentViewer: React.FC<DocumentViewerProps> = ({
         {/* PDF viewer frame */}
         <div className="flex-1 w-full rounded border border-[#10304d] bg-white overflow-hidden relative">
           <iframe
-            src={documentUrl}
+            src={safeDocumentUrl}
             title={filename}
             className="w-full h-full border-0"
           />

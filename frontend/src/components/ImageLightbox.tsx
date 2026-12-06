@@ -24,12 +24,12 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
       onClick={onClose}
     >
       <div
-        className="relative max-w-4xl w-full bg-[#07111f] border border-[#00d9ff] rounded-lg p-5 sm:p-6 shadow-[0_0_50px_rgba(0,217,255,0.3)] max-h-[90vh] overflow-y-auto"
+        className="relative max-w-4xl w-full bg-[#14161b] border border-[#f59e0b]/60 rounded-2xl p-5 sm:p-6 shadow-[0_0_50px_rgba(245,158,11,0.22)] max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 p-2 text-[#8ea3bd] hover:text-[#00d9ff] rounded bg-[#06182a] border border-[#10304d] hover:border-[#00d9ff] transition-colors"
+          className="absolute top-4 right-4 p-2 text-[#9ca3af] hover:text-[#fbbf24] rounded-full bg-[#1c1f27] border border-white/10 hover:border-[#f59e0b]/60 transition-colors cursor-pointer"
           aria-label="Close"
         >
           <X className="w-5 h-5" />
@@ -40,13 +40,13 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
             {caption}
           </h3>
           {subcaption && (
-            <p className="font-mono text-xs text-[#00d9ff] mt-1">
+            <p className="font-mono text-xs text-[#fb923c] mt-1">
               {subcaption}
             </p>
           )}
         </div>
 
-        <div className="w-full max-h-[70vh] flex items-center justify-center overflow-hidden rounded border border-[#10304d] bg-[#030609]">
+        <div className="w-full max-h-[70vh] flex items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#0c0d10]">
           <img
             src={imageUrl}
             alt={caption}
