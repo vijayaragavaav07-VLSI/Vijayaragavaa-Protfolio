@@ -1,18 +1,18 @@
 # ⚡ Vijayaragavaa V | Engineering Portfolio
 
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=rect&color=0:030609,50:07111f,100:10304d&height=180&section=header&text=VIJAYARAGAVAA%20V&fontSize=42&fontColor=00D9FF&animation=fadeIn&fontAlignY=45&desc=RTL%20DESIGN%20%7C%20VLSI%20%7C%20DIGITAL%20SYSTEMS&descSize=15&descAlignY=70&descColor=FFFFFF" width="100%" />
+  <img src="https://capsule-render.vercel.app/api?type=rect&color=0:0c0d10,50:16181f,100:24190e&height=180&section=header&text=VIJAYARAGAVAA%20V&fontSize=42&fontColor=F59E0B&animation=fadeIn&fontAlignY=45&desc=RTL%20DESIGN%20%7C%20VLSI%20%7C%20DIGITAL%20SYSTEMS&descSize=15&descAlignY=70&descColor=F8FAFC" width="100%" />
 </p>
 
 <p align="center">
-  <strong>Aspiring RTL Design & Design Verification Engineer</strong>
+  <strong>VLSI Student | Hardware Design Enthusiast &amp; Future Semiconductor Engineer</strong>
   <br/>
-  Exploring the intersection of VLSI, Digital Electronics, FPGA, Embedded Systems, IoT and AI.
+  Designing digital systems, exploring VLSI technologies, and building solutions with Verilog, SystemVerilog, FPGA &amp; modern EDA tools.
 </p>
 
 <p align="center">
   <a href="https://vijayaragavaa-protfolio.netlify.app/">
-    <img src="https://img.shields.io/badge/🌐_Live_Portfolio-00D9FF?style=for-the-badge&logoColor=black" />
+    <img src="https://img.shields.io/badge/🌐_Live_Portfolio-F59E0B?style=for-the-badge&logoColor=black" />
   </a>
   <a href="https://github.com/vijayaragavaav07-VLSI">
     <img src="https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge&logo=github" />
@@ -28,17 +28,15 @@
 
 Welcome to my personal engineering portfolio!
 
-This repository contains the source code for my interactive engineering portfolio, designed to showcase my academic journey, technical skills, hardware projects, hackathon experiences, achievements and interests in semiconductor technology.
+This repository contains the source code for my interactive VLSI &amp; RTL engineering portfolio, designed with a **warm obsidian and amber studio workspace** aesthetic to showcase my academic background, technical skills, hardware projects, hackathon experiences, achievements, and semiconductor engineering journey.
 
-As an aspiring **RTL Design and Verification Engineer**, I am continuously developing my knowledge of digital electronics, Verilog HDL, FPGA development, SystemVerilog and hardware design.
-
-The portfolio combines a modern web experience with a semiconductor-inspired visual identity, representing my interest in both hardware engineering and software development.
+As an aspiring **RTL Design &amp; Design Verification Engineer**, I am focused on digital electronics, Verilog HDL, SystemVerilog, FPGA development, and verification-first hardware architectures.
 
 **Portfolio Owner:** Vijayaragavaa V  
-**Primary Domain:** VLSI Design & Verification  
+**Primary Domain:** VLSI Design &amp; Verification  
 **Project Type:** Personal Engineering Portfolio  
 **Deployment:** Netlify  
-**Repository Status:** Phase 1 Completed | Phase 2 Planned
+**Repository Status:** Production Ready (UI Redesigned &amp; Security Hardened)
 
 ---
 
@@ -55,27 +53,22 @@ The portfolio combines a modern web experience with a semiconductor-inspired vis
 
 ## ✨ Key Features
 
-- **Engineering Profile:** Introduction, career interests and professional overview.
-- **About Me:** Academic background, engineering interests and technical journey.
-- **Technical Skills:** Organized skill matrix covering VLSI, RTL, FPGA, verification, embedded systems and software.
-- **Projects Showcase:** Hardware, digital design, IoT and software projects.
-- **Hackathons:** Project competitions, prototypes and engineering experiences.
-- **Achievements:** Academic and technical accomplishments.
-- **Certifications:** Professional learning and technical credentials.
-- **Education:** Academic journey and relevant coursework.
-- **Experience:** Internship and practical engineering exposure.
-- **Technical Gallery:** Hardware prototypes, FPGA boards and engineering images.
-- **Resume Viewer:** Interactive PDF viewing and download functionality.
-- **Contact Section:** Professional communication and social links.
+- **Studio Workspace Hero:** Two-column hero with live availability status (`IST` clock), signature branding, `Tour` navigation, technology stack pills (`Verilog`, `SystemVerilog`, `FPGA`, `Digital Design`, `EDA Tools`), and a realistic warm-lit VLSI engineering desk workspace displaying `top_module.v`.
+- **About Me & Engineering Dossier:** Prominent framed profile portrait, `2 × 2` academic specification grid (`Institution`, `Specialization`, `Primary Focus`, `Target Hardware`), Silicon Engineering Philosophy, Career Objective, and VLSI Engineering Profile cards.
+- **Technical Skills:** Filterable capability matrix covering Digital &amp; RTL Design, FPGA &amp; Implementation, Verification &amp; Debug, Physical Design, Tools &amp; Systems, and AI + IoT.
+- **Projects Showcase:** Interactive split-view showcase with domain filtering (`All Builds`, `RTL & FPGA Hardware`, `Embedded & IoT`).
+- **Hackathons & Awards:** Timeline of competitive hardware sprints, prototype inspection lightbox, and verified honors.
+- **Certifications, Education &amp; Experience:** Academic timeline, verified VLSI credentials, and laboratory contributions.
+- **Technical Gallery:** Filterable hardware prototype and FPGA bench gallery with high-resolution lightbox.
+- **Resume Viewer:** Inline PDF preview, full-screen document viewer modal, and direct download.
+- **Contact Section:** Protected dispatch form with input sanitization, honeypot bot trap, rate limiting, and social links.
 
 ### Interactive Experiences
 
-- Semiconductor-inspired loading animation.
-- Floating V-chip visual element.
-- Sticky glassmorphic navigation.
-- Interactive PDF document viewer.
-- High-resolution image lightbox.
-- Admin login interface prepared for future backend integration.
+- **Cinematic Semiconductor Loader:** 3-second PCB trace initialization screen with skip option.
+- **Developer Terminal (`Ctrl+K` / Shell):** Interactive floating command-line shell (`help`, `about`, `skills`, `projects`, `whoami`, etc.).
+- **Dark / Light Studio Theme Toggle:** Seamless theme switcher in the header persisted across sessions.
+- **Admin CMS Portal (`/admin`):** Protected Supabase-backed management dashboard for all portfolio sections.
 
 ---
 
@@ -85,18 +78,18 @@ The portfolio combines a modern web experience with a semiconductor-inspired vis
 
 <p>
   <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black"/>
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white"/>
+  <img src="https://img.shields.io/badge/TypeScript-6-3178C6?style=for-the-badge&logo=typescript&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white"/>
   <img src="https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white"/>
 </p>
 
 ### Hardware & Engineering
 
 <p>
-  <img src="https://img.shields.io/badge/Verilog-HDL-8A2BE2?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/RTL-Design-00D9FF?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/FPGA-Vivado-FF6600?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/Digital-Electronics-34D399?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/Verilog-HDL-F59E0B?style=for-the-badge&logoColor=black"/>
+  <img src="https://img.shields.io/badge/SystemVerilog-RTL-FB923C?style=for-the-badge&logoColor=black"/>
+  <img src="https://img.shields.io/badge/FPGA-Vivado-EA580C?style=for-the-badge&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Digital-Design-34D399?style=for-the-badge&logoColor=black"/>
 </p>
 
 ### Backend & Deployment
@@ -108,70 +101,63 @@ The portfolio combines a modern web experience with a semiconductor-inspired vis
   <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github"/>
 </p>
 
-**Additional Tools:** VS Code, Git, GitHub, Lucide React and Google Stitch.
+**Additional Tools:** Lucide React, React Router v7, Oxlint, Git &amp; VS Code.
 
 ---
 
 ## 🏗️ System Architecture
 
-The portfolio follows a modular frontend architecture with a planned Supabase backend for future content management.
+The portfolio follows a modular React + TypeScript architecture backed by Supabase for dynamic CMS content and static fallback data for instant availability.
 
 ```mermaid
 flowchart TD
     A[Portfolio Visitor] --> B[React 19 Frontend]
-    B --> C[TypeScript Data Layer]
-    B --> D[Tailwind CSS Design System]
+    B --> C[Security Layer & Sanitization]
+    B --> D[Tailwind CSS v4 Studio Theme]
 
     C --> E[Portfolio Sections]
-    E --> F[Projects and Skills]
-    E --> G[Achievements and Experience]
-    E --> H[Gallery and Resume]
+    E --> F[Hero Studio & About Dossier]
+    E --> G[Skills, Projects & Hackathons]
+    E --> H[Gallery, Resume & Contact]
 
-    B --> I[Netlify Hosting]
-    B -. Phase 2 .-> J[Supabase Backend]
+    B --> I[Netlify Hosting + CSP Headers]
+    B --> J[Supabase Backend]
 
-    J --> K[PostgreSQL Database]
+    J --> K[PostgreSQL Database + RLS]
     J --> L[Supabase Storage]
     J --> M[Supabase Authentication]
 
-    M --> N[Admin Dashboard]
-    K --> O[Portfolio Content]
-    L --> P[Media Assets]
+    M --> N[Protected Admin Dashboard]
 ```
 
 ### Architecture Layers
 
 | Layer | Technology | Responsibility |
 |---|---|---|
-| Presentation | React 19 | User interface and components |
-| Data | TypeScript | Structured portfolio data |
-| Styling | Tailwind CSS v4 | Visual design system |
-| Build | Vite 8 | Development and production builds |
-| Hosting | Netlify | Website deployment |
-| Database | Supabase PostgreSQL | Planned content management |
-| Authentication | Supabase Auth | Planned admin authentication |
-| Storage | Supabase Storage | Planned media management |
+| Presentation | React 19 + TypeScript | Modular UI sections, modals &amp; interactive terminal |
+| Styling | Tailwind CSS v4 | Warm obsidian &amp; amber studio design system + light mode |
+| Security | `security.ts` + Netlify CSP | URL/input sanitization, honeypot, rate limiting &amp; HTTP headers |
+| Build | Vite 8 | Development server &amp; optimized production bundles |
+| Hosting | Netlify | Static deployment, SPA redirects &amp; security headers |
+| Backend | Supabase (Postgres, Auth, Storage) | Dynamic CMS content, admin authentication &amp; media storage |
 
 ---
 
 ## 🎨 Visual Design System
 
-The interface uses a dark semiconductor-inspired theme with electric cyan highlights.
+The interface uses a warm dark studio theme inspired by a hardware engineering desk with amber/orange lighting, paired with an optional light theme.
 
 | Design Element | Value |
 |---|---|
-| Background | `#030609` |
-| Card Surface | `#07111f` |
-| Card Border | `#10304d` |
-| Primary Accent | `#00d9ff` |
-| Secondary Accent | `#a78bfa` |
-| Success | `#34d399` |
-| Warning | `#fbbf24` |
-| Primary Font | Space Grotesk |
-| Monospace Font | JetBrains Mono |
-| Grid Pattern | 32px × 32px |
-
-The visual language is inspired by semiconductor fabrication environments, chip layouts, electronic circuits, engineering dashboards and EDA interfaces.
+| Primary Background | `#0c0d10` (Obsidian Studio) |
+| Elevated Card Surface | `#16181f` |
+| Card Border | `rgba(255, 255, 255, 0.08)` |
+| Primary Accent | `#f59e0b` (Warm Amber) |
+| Secondary Accent | `#fb923c` / `#fbbf24` |
+| Success Indicator | `#34d399` |
+| Display &amp; Body Font | `Plus Jakarta Sans` |
+| Signature Brand Font | `Caveat` |
+| Monospace Font | `JetBrains Mono` |
 
 ---
 
@@ -198,7 +184,9 @@ Vijayaragavaa-Protfolio/
     ├── netlify.toml
     │
     ├── public/
-    │   ├── favicon
+    │   ├── _headers
+    │   ├── _redirects
+    │   ├── favicon.svg
     │   └── resume.pdf
     │
     ├── supabase/
@@ -211,36 +199,58 @@ Vijayaragavaa-Protfolio/
         ├── App.tsx
         ├── index.css
         │
-        ├── types/
-        ├── data/
         ├── assets/
-        ├── lib/
-        ├── hooks/
-        ├── services/
-        ├── pages/
+        │   ├── profile_photo.jpg
+        │   ├── vlsi_workspace.jpg
+        │   ├── die_shot.jpg
+        │   ├── gallery_0.jpg
+        │   └── hackathons_0.jpg
         │
-        └── components/
-            ├── Header.tsx
-            ├── Hero.tsx
-            ├── About.tsx
-            ├── Skills.tsx
-            ├── Projects.tsx
-            ├── Hackathons.tsx
-            ├── Achievements.tsx
-            ├── Certifications.tsx
-            ├── Education.tsx
-            ├── Experience.tsx
-            ├── Gallery.tsx
-            ├── Contact.tsx
-            ├── Resume.tsx
-            ├── Footer.tsx
-            ├── VChipExperience.tsx
-            ├── DocumentViewer.tsx
-            ├── ImageLightbox.tsx
-            ├── SectionHeader.tsx
-            │
-            └── admin/
+        ├── components/
+        │   ├── CinematicLoader.tsx
+        │   ├── Header.tsx
+        │   ├── Hero.tsx
+        │   ├── About.tsx
+        │   ├── Skills.tsx
+        │   ├── Projects.tsx
+        │   ├── Hackathons.tsx
+        │   ├── Achievements.tsx
+        │   ├── Certifications.tsx
+        │   ├── Education.tsx
+        │   ├── Experience.tsx
+        │   ├── Gallery.tsx
+        │   ├── Contact.tsx
+        │   ├── Resume.tsx
+        │   ├── Footer.tsx
+        │   ├── DeveloperTerminal.tsx
+        │   ├── DocumentViewer.tsx
+        │   ├── ImageLightbox.tsx
+        │   ├── SectionHeader.tsx
+        │   └── admin/
+        │
+        ├── context/
+        ├── data/
+        ├── hooks/
+        ├── lib/
+        ├── pages/
+        ├── services/
+        ├── types/
+        └── utils/
+            ├── security.ts
+            └── terminalCommands.ts
 ```
+
+---
+
+## 🔐 Security Hardening
+
+This portfolio implements defense-in-depth protections against common web attacks:
+
+- **HTTP Security Headers (`netlify.toml` &amp; `public/_headers`):** Enforces `Content-Security-Policy`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Strict-Transport-Security`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, and `Cross-Origin-Opener-Policy`.
+- **XSS &amp; URL Injection Prevention (`src/utils/security.ts`):** All external links, social links, and PDF/iframe URLs are validated through `sanitizeUrl()`, blocking `javascript:`, `vbscript:`, `data:`, and `file:` schemes.
+- **Contact Form Protection:** Input sanitization (`sanitizeText`), strict field length limits, email validation, hidden honeypot bot trap, and 30-second client-side rate limiting.
+- **Admin Auth Protection:** Progressive 5-attempt lockout with a 30-second cooldown and generic error messages on `/admin/login`.
+- **Database Security:** Supabase Row Level Security (RLS) policies; `.env` secrets are excluded from version control.
 
 ---
 
@@ -250,7 +260,7 @@ Follow these instructions to run the project locally.
 
 ### Prerequisites
 
-- Node.js (compatible with the installed Vite version)
+- Node.js (v20+ recommended)
 - npm
 - Git
 
@@ -278,118 +288,12 @@ npm install
 npm run dev
 ```
 
-### 5. Open in Browser
-
-```text
-http://localhost:5173/
-```
-
-### 6. Build for Production
+### 5. Build &amp; Lint for Production
 
 ```bash
 npm run build
+npm run lint
 ```
-
-### 7. Preview Production Build
-
-```bash
-npm run preview
-```
-
----
-
-## 📌 Development Roadmap
-
-### Phase 1 — Frontend Development
-
-**Status: Completed**
-
-- [x] React-based portfolio application.
-- [x] Modular component architecture.
-- [x] Semiconductor-inspired UI design.
-- [x] Responsive portfolio sections.
-- [x] Interactive resume viewer.
-- [x] Image lightbox.
-- [x] Admin login interface stub.
-- [x] TypeScript integration.
-- [x] Production build verification.
-- [x] Netlify deployment.
-
-### Phase 2 — Backend & Content Management
-
-**Status: Planned**
-
-- [ ] Supabase project integration.
-- [ ] PostgreSQL database configuration.
-- [ ] Portfolio content management tables.
-- [ ] Row Level Security implementation.
-- [ ] Admin authentication.
-- [ ] Protected admin dashboard.
-- [ ] Project and achievement CRUD operations.
-- [ ] Resume and image uploads through Supabase Storage.
-- [ ] Contact message management.
-
-### Phase 3 — Future Enhancements
-
-- [ ] Advanced project filtering.
-- [ ] Technical blog and engineering notes.
-- [ ] FPGA simulation and RTL project demonstrations.
-- [ ] SystemVerilog verification project showcase.
-- [ ] Improved performance and accessibility.
-- [ ] Automated deployment and quality checks.
-
----
-
-## 🚀 Deployment
-
-The frontend is deployed using Netlify.
-
-**Live Website:**  
-https://vijayaragavaa-protfolio.netlify.app/
-
-The planned deployment workflow:
-
-```mermaid
-flowchart LR
-    A[Local Development] --> B[GitHub Repository]
-    B --> C[Netlify Build]
-    C --> D[Production Deployment]
-    D --> E[Live Portfolio]
-```
-
----
-
-## 🔐 Security Considerations
-
-For the planned Supabase integration:
-
-- Enable Row Level Security on database tables.
-- Allow public read access only to intended portfolio content.
-- Restrict write operations to authorized administrators.
-- Never expose the Supabase service-role key in frontend code.
-- Keep sensitive configuration in environment variables.
-- Validate user input before database operations.
-
----
-
-## 👨‍🎓 About Me
-
-I'm Vijayaragavaa V, an undergraduate engineering student focused on developing my expertise in VLSI and digital hardware design.
-
-### My Core Interests
-
-- Digital Electronics and Logic Design
-- Verilog HDL and RTL Design
-- SystemVerilog and Design Verification
-- FPGA Development
-- Semiconductor Technology
-- Embedded Systems and ESP32
-- IoT and Real-Time Monitoring
-- AI + Hardware Applications
-
-### My Career Objective
-
-To develop strong technical expertise in RTL Design and Design Verification, contribute to innovative semiconductor technologies and build reliable digital systems.
 
 ---
 
@@ -403,7 +307,7 @@ To develop strong technical expertise in RTL Design and Design Verification, con
     <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin"/>
   </a>
   <a href="https://vijayaragavaa-protfolio.netlify.app/">
-    <img src="https://img.shields.io/badge/Portfolio-Visit-00D9FF?style=for-the-badge"/>
+    <img src="https://img.shields.io/badge/Portfolio-Visit-F59E0B?style=for-the-badge&logoColor=black"/>
   </a>
 </p>
 
